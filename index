@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d24">
+  <title>Game Night — You're invited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--ink:#f8f4ff;--muted:#b6afc9;--pink:#ff72be;--purple:#a58aff;--lime:#dbff73;--panel:#18142d}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#100d24;color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 8% 12%,#652a8660,transparent 34%),radial-gradient(ellipse at 90% 82%,#1c72a34a,transparent 33%),radial-gradient(#ffffff27 .8px,transparent .8px);background-size:auto,auto,35px 35px;z-index:-1}
+    .wrap{width:min(1100px,calc(100% - 40px));margin:auto}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff15}.brand{font-family:'Space Grotesk';font-weight:700;letter-spacing:-.05em;font-size:20px}.brand b{color:var(--pink)}.nav-tag{font-size:12px;color:#d3cde2;border:1px solid #ffffff28;border-radius:99px;padding:9px 13px;letter-spacing:.1em;text-transform:uppercase}
+    main{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center;padding:76px 0 90px;min-height:calc(100vh - 145px)}
+    .eyebrow{color:var(--lime);font-size:12px;font-weight:700;letter-spacing:.19em;text-transform:uppercase;display:flex;align-items:center;gap:9px}.dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 12px var(--lime)}
+    h1{font:700 clamp(54px,8vw,94px)/.92 'Space Grotesk',sans-serif;letter-spacing:-.08em;margin:22px 0 24px;max-width:650px}h1 span{color:var(--pink)}.lede{color:var(--muted);font-size:17px;line-height:1.7;max-width:440px;margin:0 0 36px}
+    .details{display:flex;gap:30px;color:#e7e1f0;font-size:14px}.detail{display:flex;gap:10px;align-items:center}.icon{font-size:18px;color:var(--purple)}
+    .card{position:relative;background:linear-gradient(145deg,#211b3b,#17132a);border:1px solid #ffffff20;border-radius:26px;padding:34px;box-shadow:0 30px 100px #0006;overflow:hidden}.card:before{content:"";position:absolute;width:180px;height:180px;background:#af62ff24;filter:blur(65px);right:-40px;top:-50px}.card-inner{position:relative}.lock-icon{height:54px;width:54px;display:grid;place-items:center;font-size:24px;border-radius:17px;background:#a58aff20;border:1px solid #a58aff4d;margin-bottom:24px}.card h2{font:600 25px 'Space Grotesk';letter-spacing:-.04em;margin:0 0 8px}.card p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 24px}.label{display:block;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#d3cde2;margin-bottom:9px}.input-row{display:flex;gap:9px}.input-row input{width:100%;min-width:0;background:#100d24;border:1px solid #ffffff28;border-radius:12px;color:white;font:600 14px 'DM Sans';letter-spacing:.12em;padding:15px 14px;outline:none;transition:.2s}.input-row input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a58aff20}.input-row input::placeholder{color:#716a83}.btn{border:0;border-radius:12px;padding:0 19px;background:var(--lime);color:#171326;font:700 14px 'DM Sans';cursor:pointer;white-space:nowrap;transition:transform .15s,filter .15s}.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}.btn:active{transform:translateY(0)}.message{min-height:21px;margin-top:11px!important;margin-bottom:7px!important;font-size:13px!important;color:#ff9ccf!important}.message.success{color:var(--lime)!important}
+    .unlocked{display:none;margin-top:17px;padding:17px;border-radius:15px;background:#dbff7310;border:1px solid #dbff7340}.unlocked.show{display:block;animation:up .35s ease}.unlocked strong{display:block;font:600 16px 'Space Grotesk';margin-bottom:5px}.unlocked p{margin:0 0 14px;font-size:13px}.game-link{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--lime);border-radius:10px;color:#171326;text-decoration:none;font-weight:700;font-size:14px;padding:13px}.game-link:hover{filter:brightness(1.05)}.hint{font-size:11px!important;color:#79728b!important;margin-top:18px!important;margin-bottom:0!important}
+    .room-trigger{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:12px 16px;border:1px solid #a58aff70;border-radius:11px;background:#a58aff18;color:#eee8ff;font:600 14px 'DM Sans';cursor:pointer;transition:.2s}.room-trigger:hover{background:#a58aff30;transform:translateY(-1px)}
+    .modal{display:none;position:fixed;inset:0;z-index:5;background:#090714c9;backdrop-filter:blur(8px);padding:20px;align-items:center;justify-content:center}.modal.open{display:flex}.modal-card{width:min(460px,100%);background:#1b1631;border:1px solid #ffffff25;border-radius:22px;padding:28px;box-shadow:0 24px 80px #0009}.modal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.modal-card h2{font:600 24px 'Space Grotesk';margin:0 0 8px}.modal-card p{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 20px}.close-modal{border:0;background:transparent;color:#c8bfd9;font-size:23px;cursor:pointer;padding:0 4px}.room-form label{display:block;color:#d3cde2;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:14px 0 8px}.room-form input{width:100%;background:#100d24;border:1px solid #ffffff28;border-radius:11px;color:white;font:500 14px 'DM Sans';padding:14px;outline:none}.room-form input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a58aff20}.room-form .btn{width:100%;padding:14px;margin-top:18px}.room-result{display:none;margin-top:18px;padding:16px;border:1px solid #dbff7340;background:#dbff7310;border-radius:14px}.room-result.show{display:block}.room-result strong{color:var(--lime)}.room-code{display:inline-block;margin:9px 0 12px;padding:8px 12px;border-radius:8px;background:#100d24;font:700 20px 'Space Grotesk';letter-spacing:.14em}.copy-btn{display:block;width:100%;border:1px solid #ffffff30;border-radius:10px;padding:12px;background:#ffffff0b;color:#f8f4ff;font:600 13px 'DM Sans';cursor:pointer}.copy-btn:hover{background:#ffffff17}.room-result .share-note{margin:10px 0 0;font-size:12px}
+    footer{border-top:1px solid #ffffff15;color:#8e87a4;font-size:12px;padding:20px 0;display:flex;justify-content:space-between}.spark{position:absolute;font-size:21px;animation:float 4s ease-in-out infinite}.spark.one{right:16%;top:24%;color:var(--pink)}.spark.two{left:47%;bottom:25%;color:var(--lime);animation-delay:-1.4s}@keyframes float{50%{transform:translateY(-11px) rotate(14deg)}}@keyframes up{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:760px){.wrap{width:min(100% - 32px,520px)}.nav{height:69px}main{grid-template-columns:1fr;gap:40px;padding:58px 0 60px;min-height:auto}h1{font-size:clamp(55px,15vw,78px)}.lede{font-size:16px}.card{padding:26px}.details{gap:18px;flex-wrap:wrap}.spark.one{right:8%;top:21%}.spark.two{left:auto;right:12%;bottom:34%}footer{gap:10px;flex-wrap:wrap}}
+    @media(max-width:390px){.input-row{flex-direction:column}.btn{padding:14px}.nav-tag{font-size:10px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav"><div class="brand">PARTY<b>MODE</b> ✦</div><div class="nav-tag">You're on the list</div></nav>
+    <main>
+      <section>
+        <div class="eyebrow"><i class="dot"></i> The lobby is open</div>
+        <h1>Good times.<br><span>Great games.</span></h1>
+        <p class="lede">Pull up, grab a snack, and get ready to play. Enter the party code to unlock the game link.</p>
+        <div class="details"><div class="detail"><span class="icon">✦</span> Bring your best game</div><div class="detail"><span class="icon">♫</span> Good vibes only</div></div>
+        <button class="room-trigger" id="open-room" type="button">＋ Create a room</button>
+      </section>
+      <section class="card" aria-labelledby="gate-title"><div class="card-inner">
+        <div class="lock-icon" aria-hidden="true">⌑</div>
+        <h2 id="gate-title">Enter the party code</h2>
+        <p>Your host shared a code with you. Type it below to get into the game.</p>
+        <form id="code-form" novalidate>
+          <label class="label" for="party-code">Party code</label>
+          <div class="input-row"><input id="party-code" name="code" type="text" placeholder="TYPE YOUR CODE" autocomplete="off" autocapitalize="characters" aria-describedby="code-message" required><button class="btn" type="submit">Unlock link <span aria-hidden="true">↗</span></button></div>
+          <p class="message" id="code-message" role="status" aria-live="polite"></p>
+        </form>
+        <div class="unlocked" id="unlocked" aria-live="polite"><strong>You're in! 🎉</strong><p>Your game is ready. Have fun!</p><a class="game-link" id="game-link" href="#" target="_blank" rel="noopener noreferrer">Go to the game <span aria-hidden="true">↗</span></a></div>
+        <p class="hint">No code? Ask your host to send you the invite.</p>
+      </div></section>
+      <span class="spark one">✳</span><span class="spark two">✦</span>
+    </main>
+    <footer><span>Made for a night worth remembering.</span><span>See you in the game ✦</span></footer>
+  </div>
+  <div class="modal" id="room-modal" role="dialog" aria-modal="true" aria-labelledby="room-title">
+    <section class="modal-card">
+      <div class="modal-top"><div><h2 id="room-title">Create your room</h2><p>Set the game link and make a code to share with your guests.</p></div><button class="close-modal" id="close-room" type="button" aria-label="Close">×</button></div>
+      <form class="room-form" id="room-form">
+        <label for="room-game">Game link</label><input id="room-game" type="url" placeholder="https://..." required>
+        <label for="room-code">Room code <span style="font-weight:400;letter-spacing:0;text-transform:none">(optional)</span></label><input id="room-code" type="text" maxlength="16" placeholder="Leave blank to make one">
+        <button class="btn" type="submit">Create room ↗</button>
+      </form>
+      <div class="room-result" id="room-result" aria-live="polite"><strong>Room ready! 🎉</strong><br><span class="room-code" id="created-code"></span><button class="copy-btn" id="copy-invite" type="button">Copy invite link</button><p class="share-note" id="share-note">Room saved on this device. Send the invite link to your guests so they can join.</p></div>
+    </section>
+  </div>
+  <script>
+    // Change these two values to personalize your party.
+    const defaults = { code: 'PARTY2026', game: 'https://www.roblox.com/games/' };
+    const params = new URLSearchParams(window.location.search);
+    let savedRoom = null;
+    try { savedRoom = JSON.parse(localStorage.getItem('partymode-room') || 'null'); } catch {}
+    let PARTY_CODE = params.get('code') || savedRoom?.code || defaults.code;
+    let GAME_URL = defaults.game;
+    try {
+      const sharedGame = new URL(params.get('game') || savedRoom?.game || defaults.game);
+      if (['http:', 'https:'].includes(sharedGame.protocol)) GAME_URL = sharedGame.href;
+    } catch {}
+
+    const form = document.getElementById('code-form');
+    const input = document.getElementById('party-code');
+    const message = document.getElementById('code-message');
+    const unlocked = document.getElementById('unlocked');
+    const gameLink = document.getElementById('game-link');
+    const roomModal = document.getElementById('room-modal');
+    const roomForm = document.getElementById('room-form');
+    const roomGame = document.getElementById('room-game');
+    const roomCode = document.getElementById('room-code');
+    const roomResult = document.getElementById('room-result');
+    const createdCode = document.getElementById('created-code');
+    const copyInvite = document.getElementById('copy-invite');
+    let inviteUrl = '';
+    roomGame.addEventListener('input', () => roomGame.setCustomValidity(''));
+    if (savedRoom?.code && !params.has('code')) {
+      createdCode.textContent = savedRoom.code;
+      roomGame.value = savedRoom.game || '';
+      roomCode.value = savedRoom.code;
+      roomResult.classList.add('show');
+      const savedInvite = new URL(window.location.href);
+      savedInvite.searchParams.set('code', savedRoom.code);
+      savedInvite.searchParams.set('game', savedRoom.game || defaults.game);
+      inviteUrl = savedInvite.href;
+    }
+    document.getElementById('open-room').addEventListener('click', () => { roomModal.classList.add('open'); roomGame.focus(); });
+    document.getElementById('close-room').addEventListener('click', () => roomModal.classList.remove('open'));
+    roomModal.addEventListener('click', (event) => { if (event.target === roomModal) roomModal.classList.remove('open'); });
+    roomForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const game = roomGame.value.trim();
+      try { if (!['http:', 'https:'].includes(new URL(game).protocol)) throw new Error(); }
+      catch { roomGame.setCustomValidity('Enter a valid game link starting with https://'); roomGame.reportValidity(); return; }
+      roomGame.setCustomValidity('');
+      const code = roomCode.value.trim().toUpperCase() || Math.random().toString(36).slice(2, 8).toUpperCase();
+      PARTY_CODE = code;
+      GAME_URL = game;
+      savedRoom = { code, game };
+      try { localStorage.setItem('partymode-room', JSON.stringify(savedRoom)); } catch {}
+      input.value = '';
+      unlocked.classList.remove('show');
+      message.textContent = '';
+      const shareUrl = new URL(window.location.href);
+      shareUrl.searchParams.set('code', code);
+      shareUrl.searchParams.set('game', game);
+      inviteUrl = shareUrl.href;
+      createdCode.textContent = code;
+      roomResult.classList.add('show');
+      copyInvite.textContent = 'Copy invite link';
+    });
+    copyInvite.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(inviteUrl);
+        copyInvite.textContent = 'Invite link copied ✓';
+      } catch {
+        window.prompt('Copy this invite link:', inviteUrl);
+      }
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (input.value.trim().toUpperCase() === PARTY_CODE.toUpperCase()) {
+        message.textContent = 'Code accepted! The game link is unlocked.';
+        message.classList.add('success');
+        unlocked.classList.add('show');
+        gameLink.href = GAME_URL;
+      } else {
+        unlocked.classList.remove('show');
+        message.classList.remove('success');
+        message.textContent = input.value.trim() ? 'That code didn’t work. Check it with your host and try again.' : 'Enter your party code to continue.';
+        input.focus();
+      }
+    });
+  </script>
+</body>
+</html>
